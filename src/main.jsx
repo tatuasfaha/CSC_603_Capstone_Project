@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
 
@@ -23,6 +23,15 @@ function App() {
   }
 
   const [input, setInput] = useState("");
+  
+/*auto scroll to the newest message */
+  const messagesEndRef = useRef(null);      
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "end",
+    });
+  }, [messages]);
 
   const symptomSuggestions = [
     { label: "Cold & Flu", prompt: "I have cold or flu symptoms." },
@@ -87,6 +96,7 @@ function App() {
               {message.text}
             </div>
           ))}
+          <div ref ={messagesEndRef} />
         </div>
 
         {messages.length === 1 && (
