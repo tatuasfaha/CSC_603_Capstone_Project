@@ -57,6 +57,17 @@ function App() {
       {
         role: "assistant",
         text: "Thank you for sharing your symptoms. This is a demo response. The AI backend will be connected later.",
+        //backend can later replace this with actual sources retrieved through RAG
+        sources: [
+          {
+            title: "MedlinePlus - Common Cold",
+            url: "https://medlineplus.gov/commoncold.html",
+          },
+          {
+            title: "CDC - Signs and Symptoms of Flu",
+            url: "https://www.cdc.gov/flu/signs-symptoms/index.html",
+          },
+        ]
       },
     ]);
 
@@ -94,6 +105,21 @@ function App() {
               className={`message ${message.role}`}
             >
               {message.text}
+              {message.role === "assistant" && message.sources?.length > 0 && (
+                <div className="message-sources">
+                  <h3>Sources (demo)</h3>
+                  
+                  <ul>
+                    {message.sources.map((source, sourceIndex) => (
+                      <li key={sourceIndex}>
+                        <a href={source.url} target="_blank" rel="noopener noreferrer">
+                          {source.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
           ))}
           <div ref ={messagesEndRef} />
