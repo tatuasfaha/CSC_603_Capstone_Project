@@ -219,5 +219,60 @@
       "anaphylaxis"
     ],
     "summary": "Anaphylaxis is a potentially life-threatening allergic reaction. Airway swelling, breathing problems, or collapse after an exposure can require immediate emergency help. Call local emergency services for a suspected severe reaction. Do not wait for a chatbot to assess whether it is serious."
+  },
+
+  {
+    "id": "S16",
+    "title": "Cuts and Puncture wounds",
+    "url": "https://medlineplus.gov/ency/article/000043.htm",
+    "reviewed": "2026-12-03",
+    "file": "S16.md",
+    "keywords": [
+      "cut",
+      "cuts",
+      "puncture",
+      "wound",
+      "bleeding",
+      "infection",
+      "scrapes"
+    ],
+    "summary": "Cuts and puncture wounds can vary in severity. Minor cuts may be treated at home with cleaning and bandaging, while deeper or contaminated wounds may require medical attention. Watch for signs of infection, such as redness, swelling, or pus. Seek professional care if the wound is deep, won't stop bleeding, or shows signs of infection."
+  },
+
+  {
+    "id": "S17",
+    "title": "Cuts and Scrapes: First Aid",
+    "url": "https://www.mayoclinic.org/first-aid/first-aid-cuts/basics/art-20056711",
+    "reviewed": "2026-12-03",
+    "file": "S17.md",
+    "keywords": [
+      "cut",
+      "cuts",
+      "scrape",
+      "scrapes",
+      "first aid",
+      "bleeding"
+    ],
+    "summary": "First aid for cuts and scrapes involves cleaning the wound, applying an antibiotic ointment, and covering it with a sterile bandage. Monitor for signs of infection, such as increased redness, swelling, or pus. Seek medical attention if the wound is deep, won't stop bleeding, or shows signs of infection."
+  },
+
+  {
+    "id": "S18",
+    "title": "Clinical Guidance for Wound Care",
+    "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html",
+    "reviewed": "2026-12-03",
+    "file": "S18.md",
+    "keywords": [
+      "wound care",
+      "tetanus",
+      "infection",
+      "cleaning",
+      "dressing",
+      "prevent",
+      "treatment",
+      "wounds",
+      "wound"
+    ],
+    "summary": "Clinical guidance for wound care includes proper cleaning, dressing, and monitoring for signs of infection. Tetanus vaccination status should be assessed, and appropriate prophylaxis provided if necessary. Seek medical attention for deep, contaminated, or infected wounds."
   }
 ]

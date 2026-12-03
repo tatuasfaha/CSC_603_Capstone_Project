@@ -210,3 +210,42 @@ body {
     font-size: 13px;
   }
 }
+
+/* Medical source links */
+.message-sources {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #b5d9cb;
+}
+
+.message-sources h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: #123c38;
+  margin: 0 0 8px;
+}
+
+.message-sources ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.message-sources li {
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.message-sources a {
+  color: #176b5b;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.message-sources a:hover {
+  color: #123c38;
+}
+
+.message-sources a:focus-visible {
+  outline: 2px solid #247e70;
+  outline-offset: 3px;
+}
