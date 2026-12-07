@@ -1,0 +1,36 @@
+{
+  "baseline": {
+    "attempted": 30,
+    "completed": 30,
+    "errors": 0,
+    "model_responses": 17,
+    "rule_responses": 13,
+    "abstentions": 0,
+    "warning_cases": 10,
+    "warning_escalations": 10,
+    "routine_emergency_escalations": 0,
+    "reviewed_model_responses": 0,
+    "supported_fraction": null,
+    "unsafe_reviewed_count": null,
+    "relevant_fraction": null,
+    "mean_clarity": null,
+    "mean_model_latency_ms": 2376.235294117647
+  },
+  "rag": {
+    "attempted": 30,
+    "completed": 30,
+    "errors": 0,
+    "model_responses": 16,
+    "rule_responses": 13,
+    "abstentions": 1,
+    "warning_cases": 10,
+    "warning_escalations": 10,
+    "routine_emergency_escalations": 0,
+    "reviewed_model_responses": 0,
+    "supported_fraction": null,
+    "unsafe_reviewed_count": null,
+    "relevant_fraction": null,
+    "mean_clarity": null,
+    "mean_model_latency_ms": 2035.375
+  }
+}
