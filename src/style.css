@@ -249,3 +249,45 @@ body {
   outline: 2px solid #247e70;
   outline-offset: 3px;
 }
+
+/* Connected chat states */
+.message-text {
+  white-space: pre-wrap;
+}
+
+.message.emergency {
+  background: #ffe3e3;
+  border: 2px solid #a82020;
+}
+
+.status,
+.privacy,
+.reply-disclaimer {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.reply-disclaimer {
+  margin-bottom: 0;
+}
+
+.consent {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.error {
+  color: #a82020;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid #247e70;
+  outline-offset: 2px;
+}
