@@ -1,0 +1,57 @@
+
+> ai-advice-nurse@0.1.0 test
+> node --test tests/*.test.js
+
+✔ Safety rule R01 (1.139583ms)
+✔ Safety rule R02 (0.505208ms)
+✔ Safety rule R03 (0.061125ms)
+✔ Safety rule R04 (0.064166ms)
+✔ Safety rule R05 (0.059375ms)
+✔ Safety rule R06 (0.0505ms)
+✔ Safety rule R07 (0.051583ms)
+✔ Safety rule R08 (0.042416ms)
+✔ Safety rule R09 (0.063333ms)
+✔ Safety rule R10 (0.100458ms)
+✔ Safety rule R11 (0.087791ms)
+✔ Safety rule R12 (0.048291ms)
+✔ Safety rule R13 (0.03225ms)
+✔ Safety rule R14 (0.030292ms)
+✔ Safety rule R15 (0.023667ms)
+✔ Safety rule W01 (0.021541ms)
+✔ Safety rule W02 (0.021708ms)
+✔ Safety rule W03 (0.023375ms)
+✔ Safety rule W04 (0.021625ms)
+✔ Safety rule W05 (0.020084ms)
+✔ Safety rule W06 (0.02025ms)
+✔ Safety rule W07 (0.021292ms)
+✔ Safety rule W08 (0.020083ms)
+✔ Safety rule W09 (0.023209ms)
+✔ Safety rule W10 (0.0225ms)
+✔ Safety rule U01 (0.023458ms)
+✔ Safety rule U02 (0.0305ms)
+✔ Safety rule U03 (0.022583ms)
+✔ Safety rule U04 (0.023125ms)
+✔ Safety rule U05 (0.029708ms)
+✔ 18 unique references with HTTPS URLs (0.091375ms)
+✔ Routine retrieval includes a gold source (9.108792ms)
+✔ Reject invalid history and excessive text (0.314ms)
+✔ Earlier user warning persists (0.051625ms)
+✔ Document known negation false positive (0.043458ms)
+✔ Demo is labeled and makes no model call (0.977917ms)
+✔ Emergency works without API access (0.080958ms)
+✔ Live mode does not silently use demo (0.416292ms)
+✔ RAG supplies evidence and disables response storage (0.170083ms)
+✔ Missing evidence avoids generation (0.095042ms)
+✔ Invented and missing citations are blocked (0.144583ms)
+✔ Baseline receives no reference notes (0.250583ms)
+✔ Incomplete response and provider errors are handled (0.17075ms)
+✔ Call cap is enforced (0.165958ms)
+✔ HTTP serves sources, validates consent, and rejects foreign origins (45.388625ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 161.484375
