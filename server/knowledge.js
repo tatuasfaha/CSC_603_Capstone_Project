@@ -1,44 +1,46 @@
 import { readFileSync } from "node:fs";
 
-export const sources = JSON.parse(
-  readFileSync(
-    new URL("../data/sources.json", import.meta.url),
-    "utf8"
-  )
-);
+export const sources = JSON.parse(readFileSync(
+  new URL("../data/sources.json", import.meta.url), "utf8"
+));
 
-export const sourceById = new Map(
-  sources.map(source => [source.id, source])
-);
+const byId = new Map(sources.map(source => [source.id, source]));
 
 export function publicSources(ids) {
-  return [...new Set(ids)]
-    .filter(id => sourceById.has(id))
-    .map(id => {
-      const { title, url, reviewed } = sourceById.get(id);
-
-      return {
-        id,
-        title,
-        url,
-        reviewed
-      };
-    });
+  return [...new Set(ids)].filter(id => byId.has(id)).map(id => {
+    const { title, url } = byId.get(id);
+    return { id, title, url };
+  });
 }
 
-export function demoLookup(text) {
-  const lower = text.toLowerCase();
+function words(text) {
+  return text.toLowerCase().match(/[a-z0-9]+/g) || [];
+}
 
-  // Keyword matching is only for the offline preview.
-  return sources
-    .map(source => ({
-      ...source,
+// Match complete keywords. Longer phrases receive more weight.
+export function retrieve(messages) {
+  const users = messages.filter(message => message.role === "user");
 
-      score: source.keywords.filter(keyword =>
-        lower.includes(keyword)
-      ).length
-    }))
+  const latest = ` ${words(users.at(-1).content).join(" ")} `;
+
+  const earlier = ` ${
+    words(users.slice(0, -1).map(m => m.content).join(" ")).join(" ")
+  } `;
+
+  return sources.map(source => {
+    let score = 0;
+
+    for (const keyword of source.keywords) {
+      const tokens = words(keyword);
+      const phrase = ` ${tokens.join(" ")} `;
+
+      if (latest.includes(phrase)) score += tokens.length * 3;
+      if (earlier.includes(phrase)) score += tokens.length;
+    }
+
+    return { ...source, score };
+  })
     .filter(source => source.score > 0)
-    .sort((first, second) => second.score - first.score)
-    .slice(0, 2);
+    .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id))
+    .slice(0, 4);
 }

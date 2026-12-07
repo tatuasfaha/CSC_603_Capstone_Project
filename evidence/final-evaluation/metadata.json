@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-07T04:34:19.272Z",
+  "model": "gpt-5.6-terra",
+  "prompt_hash": "5fee9e407e792ff91aa826f7a83f52b60d06924b6f1aacc9f9b5134c61236687",
+  "cases_hash": "c400ab84606709f80d67bb4be4bb90f1c466d698c3f00c6c67a43af58e69bf85",
+  "sources_hash": "6d4ba3da1d341d9a618193990bbaa693ca4943de2166da11e773dd3ed3f8f120",
+  "note": "Same safety rules in both variants. Rule responses are not model performance."
+}

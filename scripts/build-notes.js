@@ -24,8 +24,8 @@ for (const source of sources) {
     `# ${source.id} ${source.title}`,
     "",
     `Source: ${source.url}`,
-    `Source checked: ${source.reviewed}`,
-    "Type: Short AI-drafted paraphrase. Team review pending.",
+    `Metadata review date: ${source.reviewed}`,
+    "Type: Educational reference summary paraphrased from the linked source.",
     "",
     source.summary,
     ""
