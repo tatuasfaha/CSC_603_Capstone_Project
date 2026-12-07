@@ -1,18 +1,13 @@
-import express from "express";
+import { settings } from "./config.js";
+import { createChat } from "./service.js";
+import { createApp } from "./app.js";
 
-const app = express();
+const config = settings();
 const port = Number(process.env.PORT || 3001);
 
-app.use(express.json());
-
-// This endpoint lets us check the server before adding chat features.
-app.get("/api/health", (req, res) => {
-  res.json({
-    ok: true,
-    mode: process.env.APP_MODE || "demo"
+createApp(createChat(config), config.mode, port)
+  .listen(port, "127.0.0.1", () => {
+    console.log(
+      `AI Advice Nurse: http://127.0.0.1:${port} (${config.mode})`
+    );
   });
-});
-
-app.listen(port, "127.0.0.1", () => {
-  console.log(`Server running at http://127.0.0.1:${port}`);
-});
