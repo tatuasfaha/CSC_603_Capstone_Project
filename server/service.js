@@ -167,12 +167,19 @@ export function createChat({
           }
         }
       });
-    } catch {
-      throw problem(
-        502,
-        "AI request failed. Check server configuration, account access, and API usage."
-      );
-    }
+    } catch (error) {
+  // Show diagnostic information without printing the API key or chat.
+  console.error("OpenAI request failed:", {
+    status: error.status,
+    code: error.code,
+    type: error.type
+  });
+
+  throw problem(
+    502,
+    "AI request failed. Check the backend terminal for details."
+  );
+}
 
     usage = response.usage || null;
 
