@@ -1,5 +1,9 @@
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
+import Navbar from "./components/navbar.jsx";
+import Introduction from "./components/introduction.jsx";
+import About from "./components/about.jsx";
+import Footer from "./components/footer.jsx";
 import "./style.css";
 
 const welcome = {
@@ -53,10 +57,14 @@ function App() {
   }, []);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({
-      behavior: "smooth",
-      block: "end"
-    });
+    const container = messagesEndRef.current?.parentElement;
+    if (container) {
+      container.scrollTo({
+        top: container.scrollHeight,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto" : "smooth"
+      });
+    }
   }, [messages, busy]);
 
   function handleNewChat() {
@@ -127,7 +135,11 @@ function App() {
   }
 
   return (
-    <div className="app">
+    <>
+    <Navbar />
+    <Introduction />
+
+    <div className="app" id="chatbot">
       <header className="header">
         <h1>AI Advice Nurse</h1>
         <p>Your educational health information assistant</p>
@@ -274,6 +286,10 @@ function App() {
         </form>
       </main>
     </div>
+
+    <About />
+    <Footer />
+    </>
   );
 }
 
